@@ -8,7 +8,7 @@
           class="md:max-w-[400p] md:min-w-[400px] lg:max-w-[460px] lg:min-w-[460px] xl:max-w-[500px] xl:min-w-[500px] table__border !border-r-0 rounded-tl-[4px] h-[150px]"
         >
           <img
-            src="/images/rekafin/plan/dashboard.webp"
+            src="/images/rekafin/plan/dashboard-new.webp"
             alt="dashboard"
             class="w-full h-full"
           />

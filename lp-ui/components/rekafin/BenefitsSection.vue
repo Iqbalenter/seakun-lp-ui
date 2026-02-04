@@ -8,7 +8,7 @@
     <div class="grid lg:grid-cols-3 lg:gap-5 mt-7 lg:mt-[52px] lg:items-start">
       <div class="order-1 lg:order-2">
         <img
-          src="/images/rekafin/benefits/illustration.webp"
+          src="/images/rekafin/benefits/illustration-new.webp"
           alt="illustration"
           class="w-[200px] md:w-[270px] lg:w-[300px] xl:w-[350px] mx-auto"
         />

@@ -7,7 +7,7 @@
         class="flex flex-col lg:flex-row-reverse lg:items-center gap-7 lg:gap-8 lg:justify-between"
       >
         <img
-          src="/images/rekafin/hero/hero.webp"
+          src="/images/rekafin/hero/hero-new.webp"
           alt="rekafin"
           class="w-full max-w-[320px] md:max-w-[375px] lg:max-w-[500px] xl:max-w-[580px] mx-auto lg:mx-0"
         />

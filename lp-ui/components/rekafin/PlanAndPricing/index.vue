@@ -45,6 +45,9 @@ export default {
         {
           name: 'UMKM',
         },
+        {
+          name: 'Family'
+        }
       ],
       selectedType: 'Personal',
       screenWidth: 0,
@@ -256,6 +259,109 @@ export default {
             {
               label: 'Export data ke file excel/csv',
               labelDesktop: 'Export data ke file excel/csv*',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Privasi dan keamanan data terjamin',
+              labelDesktop: 'Privasi dan keamanan data',
+              value: 'Terjamin',
+              isAvailable: true,
+            },
+          ],
+        },
+        {
+          slug: 'Family',
+          normalPrice: 42000,
+          discountPrice: 61000,
+          list: [
+            {
+              label: 'Family',
+              labelDesktop: 'Digunakan untuk kebutuhan:',
+              value: 'Family',
+              isAvailable: true,
+            },
+            {
+              label: 'Pencatatan keuangan lewat Whatsapp berbasis AI',
+              labelDesktop: 'Bisa catat/rekap lewat',
+              value: 'Whatsapp',
+              isAvailable: true,
+            },
+            {
+              label: 'Jumlah akun 3',
+              labelDesktop: 'Jumlah akun yang melakukan rekapan',
+              value: '3',
+              isAvailable: true,
+            },
+            {
+              label: 'Pencatatan dalam bentuk teks dan gambar',
+              labelDesktop: 'Kirim input pencatatan dalam bentuk',
+              value: 'Teks dan gambar',
+              isAvailable: true,
+            },
+            {
+              label: 'Cek mutasi transaksi dari Whatsapp',
+              labelDesktop: 'Cek mutasi transaksi dari Whatsapp',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Cek ringkasan/summary dari Whatsapp',
+              labelDesktop: 'Cek ringkasan/summary dari Whatsapp',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Cek sisa saldo dari Whatsapp',
+              labelDesktop: 'Cek sisa saldo dari Whatsapp',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Cari catatan transaksi di Whatsapp',
+              labelDesktop: 'Cari catatan transaksi di Whatsapp',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Edit catatan transaksi di Whatsapp',
+              labelDesktop: 'Edit catatan transaksi di Whatsapp',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Input struk/bill tulisan tangan',
+              labelDesktop: 'Input struk/bill tulisan tangan',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Pencatatan realtime berbasis AI',
+              labelDesktop: 'Pencatatan realtime berbasis AI',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Dashboard cashflow',
+              labelDesktop: 'Dashboard cashflow',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Ringkasan cashflow',
+              labelDesktop: 'Ringkasan cashflow',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Kirim banyak input catatan sekaligus',
+              labelDesktop: 'Kirim banyak input catatan sekaligus',
+              value: 'checked',
+              isAvailable: true,
+            },
+            {
+              label: 'Export data ke file excel/csv',
+              labelDesktop: 'Export data ke file excel/csv',
               value: 'checked',
               isAvailable: true,
             },

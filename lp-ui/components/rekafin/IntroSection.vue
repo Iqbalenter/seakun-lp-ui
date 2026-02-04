@@ -13,7 +13,7 @@
         class="w-[184px] sm:hidden absolute left-0"
       />
       <img
-        src="/images/rekafin/intro/desktop.webp"
+        src="/images/rekafin/intro/desktop-new.webp"
         alt="dashboard"
         class="w-[184px] hidden sm:block sm:w-[430px] lg:w-[700px] xl:w-[800px]"
       />

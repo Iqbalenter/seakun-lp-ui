@@ -7,9 +7,9 @@
         class="flex justify-center gap-1 items-center font-semibold text-[#474747]"
       >
         <img
-          src="/images/rekafin/icons/rekafin.svg"
+          src="/images/rekafin/icons/rekafin.png"
           alt="rekafin."
-          class="h-3 lg:h-[13px] mb-[2px]"
+          class="h-3 lg:h-[13.09px]"
         />
         <p class="text-xs md:text-sm">
           powered by <span class="text-primary">Seakun</span>
@@ -107,13 +107,13 @@
 
     <!-- Mobile -->
     <img
-      src="/images/rekafin/banner-cta/home/mobile.webp"
+      src="/images/rekafin/banner-cta/home/mobile-new.webp"
       alt="dashboard"
       class="w-full max-w-[425px] mx-auto mt-4 md:hidden"
     />
     <!-- Desktop -->
     <img
-      src="/images/rekafin/banner-cta/home/desktop.webp"
+      src="/images/rekafin/banner-cta/home/desktop-new.webp"
       alt="dashboard"
       class="md:block hidden absolute bottom-0 right-0 w-[250px] lg:w-[350px] xl:w-[436px]"
     />

@@ -5,12 +5,12 @@
         class="background__gradient w-full px-[19px] md:px-6 lg:px-10 pb-[23px] md:pb-[22px] lg:pb-[46px] pt-[120px] md:pt-[22px] lg:pt-[38px] relative"
       >
         <img
-          src="/images/rekafin/banner-cta/mobile.webp"
+          src="/images/rekafin/banner-cta/mobile-new.webp"
           alt="dashboard"
           class="w-[294px] absolute -top-[80px] right-1/2 translate-x-1/2 md:hidden"
         />
         <img
-          src="/images/rekafin/banner-cta/desktop.webp"
+          src="/images/rekafin/banner-cta/desktop-new.webp"
           alt="dashboard"
           class="hidden md:block absolute -bottom-[6px] lg:-bottom-[10px] w-[380px] lg:w-[511px] right-0"
         />
