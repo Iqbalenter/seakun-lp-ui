@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /event
+
+Sitemap: https://blog.seakun.id/sitemap.xml

@@ -1,0 +1,20 @@
+# Use Node.js as the base image
+FROM node:18-alpine
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy package.json and yarn.lock to the container
+COPY package.json yarn.lock ./
+
+# Install dependencies
+RUN yarn install
+
+# Copy the entire project into the container
+COPY . .
+
+# Expose the development port
+EXPOSE 4000
+
+# Run Nuxt 3 in development mode
+CMD ["yarn", "dev", "-o"]

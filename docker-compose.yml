@@ -1,0 +1,182 @@
+version: "3"
+networks:
+  # Initialize Network
+  ui-network:
+    driver: ${NETWORKS_DRIVER}
+    ipam:
+      config:
+        - subnet: ${NETWORK_SUBNET_UI}
+
+services:
+  # Initialize gateway-service:
+  gateway:
+    container_name: seakun_gateway
+    build:
+      context: ${GATEWAY_CONTEXT}
+      dockerfile: ${GATEWAY_DOCKERFILE}
+      args:
+        - BASE_URL=${BASE_URL}
+        - SERVER_NAME=${SERVER_NAME}
+        - SERVER_BLOG=${SERVER_BLOG}
+        - SERVER_BO=${SERVER_BO}
+        - IP_API=${IP_API}
+        - IP_CHAT=${IP_CHAT}
+    ports:
+      - "${GATEWAY_PORT}:80"
+      - "443:443"
+    networks:
+      - ui-network
+    depends_on:
+      bo-ui:
+        condition: service_healthy
+      lp-ui:
+        condition: service_healthy
+      blog-ui:
+        condition: service_healthy
+
+  gateway-wo-bo:
+    container_name: seakun_gateway_wbo
+    build:
+      context: ${GATEWAY_CONTEXT}
+      dockerfile: ${GATEWAY_DOCKERFILE_WO_BO}
+      args:
+        - BASE_URL=${BASE_URL}
+        - SERVER_NAME=${SERVER_NAME_WO_BO}
+        - SERVER_BLOG=${SERVER_BLOG}
+        - IP_API=${IP_API}
+        - IP_CHAT=${IP_CHAT}
+    ports:
+      - "${GATEWAY_PORT}:80"
+      - "443:443"
+    networks:
+      - ui-network
+    # depends_on:
+    #   lp-ui:
+    #     condition: service_healthy
+    #   blog-ui:
+    #     condition: service_healthy
+
+  gateway-bo:
+    container_name: seakun_gateway_wbo
+    build:
+      context: ${GATEWAY_CONTEXT}
+      dockerfile: ${GATEWAY_DOCKERFILE_BO}
+      args:
+        - BASE_URL=${BASE_URL}
+        - SERVER_NAME=${SERVER_BO}
+        - IP_API=${IP_API}
+        - IP_CHAT=${IP_CHAT}
+    ports:
+      - "${GATEWAY_PORT}:80"
+      - "443:443"
+    networks:
+      - ui-network
+    depends_on:
+      bo-ui:
+        condition: service_healthy
+
+  gateway-only:
+    container_name: seakun_gateway_only
+    build:
+      context: ${GATEWAY_CONTEXT}
+      dockerfile: ${GATEWAY_DOCKERFILE_WO_BO}
+      args:
+        - BASE_URL=${BASE_URL}
+        - SERVER_NAME=${SERVER_NAME_WO_BO}
+        - SERVER_BLOG=${SERVER_BLOG}
+    ports:
+      - "${GATEWAY_PORT}:80"
+      - "443:443"
+    networks:
+      - ui-network
+
+  bo-ui:
+    container_name: seakun_bo-ui
+    build:
+      context: ${BO_UI_CONTEXT}
+      dockerfile: ${BO_UI_DOCKERFILE}
+      args:
+        - NODE_ENV=${BO_UI_NODE_ENV}
+        - API_AUTH_URL=${BO_UI_AUTH_URL}
+        - API_MASTER_URL=${BO_UI_MASTER_URL}
+        - API_USER_URL=${BO_UI_USER_URL}
+        - API_CUSTOMER_URL=${BO_UI_CUSTOMER_URL}
+        - API_ORDER_URL=${BO_UI_ORDER_URL}
+        - ASSETS_URL=${BO_UI_ASSETS_URL}
+        - API_CHAT_URL=${BO_UI_CHAT_URL}
+        - API_PAYMENT_URL=${BO_UI_PAYMENT_URL}
+        - API_NOTIFICATION_URL=${BO_UI_NOTIFICATION_URL}
+        - API_MEDIA_URL=${BO_UI_MEDIA_URL}
+        - WEB_BASE_URL=${CUST_WEB_BASE_URL}
+        - BLOG_BASE_URL=${CUST_BLOG_BASE_URL}
+        - SOCKET_CHAT_URL=${BO_UI_SOCKET_CHAT_URL}
+        - PORT=${BO_UI_PORT}
+        - API_GATEWAY_URL=${BO_UI_GATEWAY_URL}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:${BO_UI_PORT}"]
+      interval: 60s
+      retries: 3
+    networks:
+      - ui-network
+
+  blog-ui:
+    container_name: seakun_blog-ui
+    build:
+      context: ${BLOG_UI_CONTEXT}
+      dockerfile: ${BLOG_UI_DOCKERFILE}
+      args:
+        - NODE_ENV=${BLOG_UI_NODE_ENV}
+        - NUXT_PUBLIC_API_MASTER_URL=${BLOG_UI_MASTER_URL}
+        - NUXT_PUBLIC_API_AUTH_URL=${BLOG_UI_AUTH_URL}
+        - NUXT_PUBLIC_WEB_BASE_URL=${BLOG_UI_WEB_BASE_URL}
+        - PORT=${BLOG_UI_PORT}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:${BLOG_UI_PORT}"]
+      interval: 60s
+      retries: 3
+    networks:
+      - ui-network
+
+  lp-ui:
+    container_name: seakun_lp-ui
+    build:
+      context: ${LP_UI_CONTEXT}
+      dockerfile: ${LP_UI_DOCKERFILE}
+      args:
+        - NODE_ENV=${LP_UI_NODE_ENV}
+        - API_AUTH_URL=${LP_UI_AUTH_URL}
+        - API_MASTER_URL=${LP_UI_MASTER_URL}
+        - API_USER_URL=${LP_UI_USER_URL}
+        - API_CUSTOMER_URL=${LP_UI_CUSTOMER_URL}
+        - API_ORDER_URL=${LP_UI_ORDER_URL}
+        - ASSETS_URL=${LP_UI_ASSETS_URL}
+        - API_PAYMENT_URL=${LP_UI_PAYMENT_URL}
+        - PORT=${LP_UI_PORT}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:${LP_UI_PORT}"]
+      interval: 60s
+      retries: 3
+    networks:
+      - ui-network
+
+  lp-ui-3:
+    container_name: seakun_lp-ui-3
+    build:
+      context: ${LP_UI_CONTEXT}
+      dockerfile: ${LP_UI_DOCKERFILE}
+      args:
+        - NODE_ENV=${LP_UI_NODE_ENV}
+        - API_AUTH_URL=${LP_UI_AUTH_URL}
+        - API_MASTER_URL=${LP_UI_MASTER_URL}
+        - API_USER_URL=${LP_UI_USER_URL}
+        - API_CUSTOMER_URL=${LP_UI_CUSTOMER_URL}
+        - API_ORDER_URL=${LP_UI_ORDER_URL}
+        - ASSETS_URL=${LP_UI_ASSETS_URL}
+        - API_PAYMENT_URL=${LP_UI_PAYMENT_URL}
+        - PORT=${LP_UI_PORT}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:${LP_UI_PORT}"]
+      interval: 60s
+      retries: 3
+    networks:
+      - ui-network

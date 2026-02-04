@@ -1,0 +1,82 @@
+# Mac OS X
+.DS_Store
+.DS_Store?
+__MACOSX
+ehthumbs.db
+Thumbs.db
+.AppleDouble
+.LSOverride
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+*.iml
+*~.nib
+*.swp
+*~
+*(Autosaved).rtfd/
+Backup[ ]of[ ]*.pages/
+Backup[ ]of[ ]*.key/
+Backup[ ]of[ ]*.numbers/
+dump.rdb
+
+# IDE
+.idea
+.vscode
+
+## Build products
+*/_build/cert
+*/dist
+*/node_modules
+.env
+env.json
+keys/
+*/keys/*
+*/logs/*
+*/package-locks.json
+*/package-lock.json
+*/yarn.lock
+gateway/cert/*
+
+## nuxt 
+*.log
+*/npm-debug.log*
+*/yarn-debug.log*
+*/yarn-error.log*
+*/.nuxt-storybook
+
+*/pids
+*/*.pid
+*/*.seed
+*/*.pid.lock
+*/lib-cov
+*/coverage
+*/.nyc_output
+*/.grunt
+*/bower_components
+*/.lock-wscript
+*/build/Release
+*/node_modules/
+*/jspm_packages/
+*/typings/
+*/.npm
+*/.eslintcache
+*/.node_repl_history
+*/*.tgz
+*/.yarn-integrity
+*/.cache
+*/.next
+*/.nuxt
+*/distt
+*/.vuepress/dist
+*/.serverless
+*/.idea
+*/sw.*
+*/.DS_Store
+*/*.swp
+*/.env.development
+
+blog-ui/.nitro/storage/*

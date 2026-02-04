@@ -1,0 +1,113 @@
+steps:
+  # 1. Build Image
+  # Menggunakan --build-arg agar variable tersedia saat proses npm run build (jika Nuxt generate)
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui:${SHORT_SHA}'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui:latest'
+      - '--build-arg'
+      - 'NODE_ENV=${_NODE_ENV}'
+      - '--build-arg'
+      - 'PORT=${_PORT}'
+      - '--build-arg'
+      - 'API_AUTH_URL=${_API_AUTH_URL}'
+      - '--build-arg'
+      - 'API_MASTER_URL=${_API_MASTER_URL}'
+      - '--build-arg'
+      - 'API_CUSTOMER_URL=${_API_CUSTOMER_URL}'
+      - '--build-arg'
+      - 'API_ORDER_URL=${_API_ORDER_URL}'
+      - '--build-arg'
+      - 'API_USER_URL=${_API_USER_URL}'
+      - '--build-arg'
+      - 'API_PAYMENT_URL=${_API_PAYMENT_URL}'
+      - '--build-arg'
+      - 'API_CHAT_URL=${_API_CHAT_URL}'
+      - '--build-arg'
+      - 'API_NOTIFICATION_URL=${_API_NOTIFICATION_URL}'
+      - '--build-arg'
+      - 'API_MEDIA_URL=${_API_MEDIA_URL}'
+      - '--build-arg'
+      - 'ASSETS_URL=${_ASSETS_URL}'
+      - '--build-arg'
+      - 'WEB_BASE_URL=${_WEB_BASE_URL}'
+      - '--build-arg'
+      - 'BLOG_BASE_URL=${_BLOG_BASE_URL}'
+      - '--build-arg'
+      - 'SOCKET_CHAT_URL=${_SOCKET_CHAT_URL}'
+      - '--build-arg'
+      - 'API_GATEWAY_URL=${_API_GATEWAY_URL}'
+      - '--build-arg'
+      - 'API_KEY=${_API_KEY}'
+      - '-f'
+      - 'bo-ui/_build/Dockerfile'
+      - './bo-ui'
+    id: 'build-bo-ui'
+  
+  # 2. Push Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui'
+    id: 'push-bo-ui'
+  
+  # 3. Deploy Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'production-bo-ui'
+      - '--image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui:${SHORT_SHA}'
+      - '--region=${_REGION}'
+      - '--platform=managed'
+      - '--memory=${_MEMORY}'
+      - '--cpu=${_CPU}'
+      - '--min-instances=${_MIN_INSTANCES}'
+      - '--max-instances=${_MAX_INSTANCES}'
+      - '--port=${_PORT}'  # PENTING: Harus sesuai dengan port aplikasi (8081)
+      - '--timeout=300'
+      - '--cpu-boost'
+      - '--cpu-throttling'
+      # Mengirim Environment Variable Runtime ke Container
+      - '--set-env-vars=HOST=0.0.0.0,NODE_ENV=${_NODE_ENV},API_KEY=${_API_KEY},API_AUTH_URL=${_API_AUTH_URL},API_MASTER_URL=${_API_MASTER_URL},API_CUSTOMER_URL=${_API_CUSTOMER_URL},API_ORDER_URL=${_API_ORDER_URL},API_USER_URL=${_API_USER_URL},API_PAYMENT_URL=${_API_PAYMENT_URL},API_CHAT_URL=${_API_CHAT_URL},API_NOTIFICATION_URL=${_API_NOTIFICATION_URL},API_MEDIA_URL=${_API_MEDIA_URL},ASSETS_URL=${_ASSETS_URL},WEB_BASE_URL=${_WEB_BASE_URL},BLOG_BASE_URL=${_BLOG_BASE_URL},SOCKET_CHAT_URL=${_SOCKET_CHAT_URL},API_GATEWAY_URL=${_API_GATEWAY_URL}'
+    id: 'deploy-bo-ui'
+
+# Default Substitutions
+substitutions:
+  _REGION: 'asia-northeast1'
+  _ARTIFACT_REGISTRY_REPO: 'ui-prod'
+  _MEMORY: '1Gi'
+  _CPU: '1'
+  _MIN_INSTANCES: '0'
+  _MAX_INSTANCES: '3'
+  # Variabel di bawah harus diisi di Cloud Build Trigger Settings
+  _NODE_ENV: 'production'
+  _PORT: '8080' # Default fallback, tapi akan ditimpa oleh Trigger menjadi 8081
+  _API_KEY: ''
+  _API_AUTH_URL: ''
+  _API_MASTER_URL: ''
+  _API_CUSTOMER_URL: ''
+  _API_ORDER_URL: ''
+  _API_USER_URL: ''
+  _API_PAYMENT_URL: ''
+  _API_CHAT_URL: ''
+  _API_NOTIFICATION_URL: ''
+  _API_MEDIA_URL: ''
+  _ASSETS_URL: ''
+  _WEB_BASE_URL: ''
+  _BLOG_BASE_URL: ''
+  _SOCKET_CHAT_URL: ''
+  _API_GATEWAY_URL: ''
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_MEDIUM'
+
+images:
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui:${SHORT_SHA}'
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/bo-ui:latest'

@@ -1,0 +1,91 @@
+steps:
+  # 1. Build Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui:${SHORT_SHA}'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui:latest'
+      - '--build-arg'
+      - 'NODE_ENV=${_NODE_ENV}'  # Dinamis
+      - '--build-arg'
+      - 'PORT=${_PORT}'          # Dinamis (4000)
+      - '--build-arg'
+      - 'API_AUTH_URL=${_API_AUTH_URL}'
+      - '--build-arg'
+      - 'API_MASTER_URL=${_API_MASTER_URL}'
+      - '--build-arg'
+      - 'API_CUSTOMER_URL=${_API_CUSTOMER_URL}'
+      - '--build-arg'
+      - 'API_ORDER_URL=${_API_ORDER_URL}'
+      - '--build-arg'
+      - 'API_USER_URL=${_API_USER_URL}'
+      - '--build-arg'
+      - 'API_PAYMENT_URL=${_API_PAYMENT_URL}'
+      - '--build-arg'
+      - 'API_NOTIFICATION_URL=${_API_NOTIFICATION_URL}'
+      - '--build-arg'
+      - 'ASSETS_URL=${_ASSETS_URL}'
+      - '-f'
+      - 'lp-ui/_build/Dockerfile'
+      - './lp-ui'
+    id: 'build-lp-ui'
+  
+  # 2. Push Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui'
+    id: 'push-lp-ui'
+  
+  # 3. Deploy Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'production-lp-ui'
+      - '--image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui:${SHORT_SHA}'
+      - '--region=${_REGION}'
+      - '--platform=managed'
+      - '--memory=${_MEMORY}'
+      - '--cpu=${_CPU}'
+      - '--min-instances=${_MIN_INSTANCES}'
+      - '--max-instances=${_MAX_INSTANCES}'
+      - '--port=${_PORT}'  # PENTING: Mengarahkan trafik Cloud Run ke port 4000
+      - '--timeout=300'
+      - '--cpu-boost'
+      - '--cpu-throttling'
+      # Set Env Vars Runtime
+      - '--set-env-vars=HOST=0.0.0.0,NODE_ENV=${_NODE_ENV},API_AUTH_URL=${_API_AUTH_URL},API_MASTER_URL=${_API_MASTER_URL},API_CUSTOMER_URL=${_API_CUSTOMER_URL},API_ORDER_URL=${_API_ORDER_URL},API_USER_URL=${_API_USER_URL},API_PAYMENT_URL=${_API_PAYMENT_URL},API_NOTIFICATION_URL=${_API_NOTIFICATION_URL},ASSETS_URL=${_ASSETS_URL}'
+    id: 'deploy-lp-ui'
+
+# Default Substitutions
+substitutions:
+  _REGION: 'asia-northeast1'
+  _ARTIFACT_REGISTRY_REPO: 'ui-prod'
+  _MEMORY: '1Gi'
+  _CPU: '1'
+  _MIN_INSTANCES: '0'
+  _MAX_INSTANCES: '3'
+  # Variable Placeholder (Wajib diisi di Trigger)
+  _NODE_ENV: 'production'
+  _PORT: '8080'
+  _API_AUTH_URL: ''
+  _API_MASTER_URL: ''
+  _API_CUSTOMER_URL: ''
+  _API_ORDER_URL: ''
+  _API_USER_URL: ''
+  _API_PAYMENT_URL: ''
+  _API_NOTIFICATION_URL: ''
+  _ASSETS_URL: ''
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_MEDIUM'
+
+images:
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui:${SHORT_SHA}'
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/lp-ui:latest'

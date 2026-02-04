@@ -1,0 +1,97 @@
+@import '~bootstrap/scss/bootstrap';
+@import 'node_modules/bootstrap/scss/functions';
+@import 'node_modules/bootstrap/scss/variables';
+@import 'node_modules/bootstrap/scss/mixins';
+
+@import 'variables/variables';
+@import '~bootstrap/scss/bootstrap';
+@import 'custom/custom';
+@import 'mixins/mixins';
+@import 'colors/colors';
+@import 'utils/utils';
+@import 'components/component';
+@import 'layout/layout';
+@import 'modifier/modifier';
+@import 'vue-select/src/scss/vue-select.scss';
+
+a {
+  color: $green-seakun;
+  text-decoration: none;
+  background-color: transparent;
+}
+.text-primary {
+  color: #86d0c1 !important;
+}
+.text-secondary {
+  color: #52af9c !important;
+}
+.bg-primary {
+  background-color: #86d0c1 !important;
+}
+.bg-secondary {
+  background-color: #52af9c !important;
+}
+.bg-grey-seakun {
+  background-color: #ededf6;
+  color: #000000;
+}
+.d-none {
+  display: none;
+}
+.nuxt-link-active {
+  background-color: #52af9c;
+  color: #fff !important;
+}
+.content-wrapper {
+  min-height: 100vh !important;
+}
+.bg-success,
+.bg-success > a {
+  color: #fff !important;
+}
+.toast.bg-success .toast-header {
+  background: rgba(40, 167, 69, 0.85);
+  color: #fff;
+}
+.object-cover-center {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.object-contain-center {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.one-line {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+.two-lines {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.three-lines {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.pointer{
+  cursor: pointer;
+}

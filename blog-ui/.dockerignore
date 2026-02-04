@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+dist
+.git
+.gitignore
+Dockerfile
+.dockerignore
+.output
+
+# Mac OS X
+.DS_Store
+.DS_Store?

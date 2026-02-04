@@ -1,0 +1,187 @@
+<template>
+  <div>
+    <Row>
+      <Column>
+        <Table>
+          <thead>
+            <tr>
+              <th scope="col">
+                No
+              </th>
+              <th scope="col">
+                Name
+              </th>
+              <th scope="col">
+                Member Limit
+              </th>
+              <th scope="col">
+                Price
+              </th>
+              <th scope="col">
+                Created At
+              </th>
+              <th scope="col">
+                Modified At
+              </th>
+              <th scope="col">
+                Status
+              </th>
+              <th scope="col">
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <template v-if="!isLoadingGetListProvider">
+            <tbody v-if="dataProvider.list && dataProvider.list.length > 0">
+              <tr v-for="(provider,index) in dataProvider.list" :key="index">
+                <td>{{ tableNumber(index,pagination.currentPage,pagination.perPages) }}</td>
+                <td>{{ provider.name }}</td>
+                <td>{{ provider.memberLimit }}</td>
+                <td>{{ toRupiah(provider.price) }}</td>
+                <td>{{ moment.unix(provider.createdAt).format('YYYY-MM-DD') }}</td>
+                <td>
+                  <span v-if="provider.modifiedAt">{{ moment.unix(provider.modifiedAt).format('YYYY-MM-DD (HH:mm)') }}</span>
+                  <span v-else>-</span>
+                </td>
+                <td>{{ provider.isActive === 1 ? 'Active' : 'Inactive' }}</td>
+                <td>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    @click="$emit('onClickUpdateProvider', provider)"
+                  >
+                    <IconEdit color="white" />
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    class="ml-2"
+                    @click="$emit('onClickRemoveProvider', provider)"
+                  >
+                    <IconDelete color="white" />
+                  </Button>
+                </td>
+              </tr>
+            </tbody>
+            <tbody v-else>
+              <tr>
+                <td colspan="50%">
+                  <ListItemEmpty />
+                </td>
+              </tr>
+            </tbody>
+          </template>
+          <template v-else-if="isLoadingGetListProvider">
+            <tbody>
+              <tr>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+              </tr>
+              <tr>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+              </tr>
+              <tr>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+                <td><Shimmer /></td>
+              </tr>
+            </tbody>
+          </template>
+        </Table>
+      </Column>
+    </Row>
+    <Row>
+      <Column v-if="dataProvider.list && dataProvider.list.length > 0">
+        <Pagination
+          :page="pagination.currentPage"
+          :length="pagination.numOfPages "
+          @click="onClickPagination"
+        />
+      </Column>
+    </Row>
+  </div>
+</template>
+
+<script>
+import moment from 'moment'
+import {
+  Row,
+  Column
+} from 'components/grid/'
+import Table from 'components/table'
+import Pagination from 'components/pagination'
+import Shimmer from 'components/shimmer'
+import Button from 'components/button'
+import { toRupiah } from 'helper/utils/currency'
+import { tableNumber } from 'helper/utils/tableNumber'
+import IconEdit from 'shared/components/icon/edit.vue'
+import IconDelete from 'shared/components/icon/delete.vue'
+import ListItemEmpty from './list-item-empty'
+
+export default {
+  name: 'TableProvider',
+  components: {
+    Table,
+    Row,
+    Column,
+    Pagination,
+    Shimmer,
+    Button,
+    ListItemEmpty,
+    IconEdit,
+    IconDelete
+  },
+  props: {
+    dataProvider: {
+      type: Object,
+      default: () => ({
+        list: [],
+        pagination: {}
+      })
+    },
+    pagination: {
+      type: Object,
+      default: () => ({
+
+      })
+    },
+    isLoadingGetListProvider: {
+      type: Boolean,
+      default: true
+    }
+  },
+  data: () => ({
+    moment
+  }),
+  methods: {
+    onClickPagination (page) {
+      this.$emit('clickPagination', page)
+    },
+    toRupiah,
+    tableNumber
+  }
+
+}
+</script>
+
+<style>
+
+</style>

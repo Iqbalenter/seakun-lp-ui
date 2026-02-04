@@ -1,0 +1,77 @@
+{
+  "name": "seakun-bo-ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "dotenv -e .env.development nuxt",
+    "build": "dotenv -e .env.development nuxt build",
+    "start": "dotenv -e .env.development nuxt start",
+    "build:staging": "nuxt build",
+    "start:staging": "nuxt start",
+    "generate": "nuxt generate",
+    "lint:js": "eslint --ext \".js,.vue\" --quiet --ignore-path .eslintignore .",
+    "lint:fix": "eslint --fix --ext \".js,.vue\"   --quiet --ignore-path .eslintignore .",
+    "lint": "yarn lint:js",
+    "test": "jest"
+  },
+  "lint-staged": {
+    "*.{js,vue}": [
+      "yarn lint:fix",
+      "git add"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "dependencies": {
+    "@aceforth/nuxt-optimized-images": "^1.4.0",
+    "@babel/runtime": "^7.14.0",
+    "@editorjs/editorjs": "^2.29.1",
+    "@editorjs/header": "^2.8.1",
+    "@editorjs/list": "^1.9.0",
+    "@editorjs/simple-image": "^1.6.0",
+    "editorjs-text-color-plugin": "git+https://github.com/dariox64/editorjs-text-color-plugin.git",
+    "@fortawesome/free-brands-svg-icons": "^5.15.2",
+    "@fortawesome/free-regular-svg-icons": "^5.15.2",
+    "@fortawesome/free-solid-svg-icons": "^5.15.2",
+    "@nuxt/content": "^1.11.1",
+    "@nuxtjs/axios": "^5.12.5",
+    "@nuxtjs/composition-api": "^0.19.0",
+    "@nuxtjs/eslint-config": "^5.0.0",
+    "@nuxtjs/eslint-module": "^3.0.2",
+    "@nuxtjs/fontawesome": "^1.1.2",
+    "@nuxtjs/router": "^1.5.0",
+    "@nuxtjs/style-resources": "^1.0.0",
+    "@vue/test-utils": "^1.1.2",
+    "babel-core": "7.0.0-bridge.0",
+    "babel-eslint": "^10.1.0",
+    "babel-jest": "^26.6.3",
+    "babel-loader": "^8.2.2",
+    "bootstrap": "^4.4.1",
+    "cookie-universal-nuxt": "^2.1.4",
+    "core-js": "^3.8.2",
+    "dotenv": "^8.2.0",
+    "dotenv-cli": "^4.0.0",
+    "eslint": "^7.21.0",
+    "eslint-plugin-nuxt": "^2.0.0",
+    "eslint-plugin-vue": "^7.7.0",
+    "js-cookie": "^3.0.1",
+    "moment": "^2.29.1",
+    "node-sass": "^9.0.0",
+    "nuxt": "^2.14.12",
+    "nuxt-socket-io": "^1.1.24",
+    "nuxt-vue-select": "^0.1.4",
+    "sass": "~1.32.0",
+    "sass-loader": "~10",
+    "vee-validate": "^3.4.5",
+    "vue-select": "^3.13.0",
+    "vue2-datepicker": "^3.9.0"
+  },
+  "devDependencies": {
+    "husky": "4",
+    "lint-staged": "^10.5.4",
+    "prettier": "^2.2.1"
+  }
+}

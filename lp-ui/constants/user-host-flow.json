@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Netflix",
+    "slug": "netflix",
+    "flow": [
+      {
+        "name": "User Host TV",
+        "slug": "user-host-tv",
+        "flow": [
+          "Admin akan berikan email & password untuk didaftarkan ke Netflix oleh Host",
+          "Host melakukan subscribe pada akun Netflix dengan paket Plan Berlangganan Premium seharga Rp186.000",
+          "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Netflix",
+          "Admin akan memproses setup akun dan mengirimkan penggantian dana sebesar Rp129.500 (Rp186.000 - Rp56.500)"
+        ]
+      },
+      {
+        "name": "User Host Non TV",
+        "slug": "user-host-non-tv",
+        "flow": [
+          "Admin akan berikan email & password untuk didaftarkan ke Netflix oleh Host",
+          "Host melakukan subscribe pada akun Netflix dengan paket Plan Berlangganan Premium seharga Rp186.000",
+          "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Netflix",
+          "Admin akan memproses setup akun dan mengirimkan penggantian dana sebesar Rp138.750 (Rp186.000 - Rp46.500) - Rp750 (biaya admin transfer)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Disney+ Hotstar",
+    "slug": "disney-hotstar",
+    "flow": [
+      "Host melakukan pendaftaran ke Disney+ menggunakan nomor pribadi",
+      "Admin login pada akun Disney user host dan subscribe Plan Yearly seharga Rp799.000 menggunakan payment Seakun",
+      "Setelah Admin berhasil melakukan purchase & set up, menginfokan user host untuk melakukan pembayaran di Seakun sebesar Rp266.333",
+      "User dapat menikmati fitur Premium selama 1 tahun sebagai user host",
+      "Berkomitmen merespon chat dan membantu user reguler untuk login pada Disney+"
+    ]
+  },
+  {
+    "name": "Apple One",
+    "slug": "apple-one",
+    "flow": [
+      "Admin akan berikan apple id Seakun yang perlu di aktivasi oleh Host",
+      "Host melakukan aktivasi apple id Seakun dengan login ke device iphone/ipad/mac",
+      "Host melakukan setup pada iTunes dan subscribe paket Apple One Family dengan harga Rp199.000",
+      "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Apple",
+      "Silakan lakukan pembayaran ke Seakun Rp39.800 untuk biaya berlangganan",
+      "Admin akan mengirimkan invitation melalui email dan mengirimkan penggantian dana sebesar Rp198.250 jika tidak mendapat free trial (Rp199.000 - Rp750 (biaya admin transfer))"
+    ]
+  },
+  {
+    "name": "Apple One Premier",
+    "slug": "apple-one-premier",
+    "flow": [
+      "Admin akan berikan apple id Seakun yang perlu di aktivasi oleh Host",
+      "Host melakukan aktivasi apple id Seakun dengan login ke device iphone/ipad/mac",
+      "Host melakukan setup pada iTunes dan subscribe paket Apple One Premier dengan harga Rp319.000",
+      "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Apple",
+      "Silakan lakukan pembayaran ke Seakun Rp69.500 untuk biaya berlangganan",
+      "Admin akan mengirimkan invitation melalui email dan mengirimkan penggantian dana sebesar Rp318.250 jika tidak mendapat free trial (Rp319.000 - Rp750 (biaya admin transfer))"
+    ]
+  },
+  {
+    "name": "Apple TV+",
+    "slug": "apple-tv",
+    "flow": [
+      "Admin akan berikan apple id Seakun yang perlu di aktivasi oleh Host",
+      "Host melakukan aktivasi apple id Seakun dengan login ke device iphone/ipad/mac",
+      "Host melakukan setup pada iTunes dan subscribe paket Apple TV+ dengan harga Rp99.000",
+      "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Apple",
+      "Silakan lakukan pembayaran ke Seakun Rp19.800 untuk biaya berlangganan",
+      "Admin akan mengirimkan invitation melalui email dan mengirimkan penggantian dana sebesar Rp98.250 jika tidak mendapat free trial (Rp99.000 - Rp750 (biaya admin transfer))"
+    ]
+  },
+  {
+    "name": "Canva",
+    "slug": "canva",
+    "flow": [
+      "Canva adalah pakat Pre-Order, dimana akan diproses hanya jika Seakun telah menginfokan bahwa kuota grup sudah terpenuhi 5 orang: 1 user host & 4 user reguler",
+      "User Host melakukan pembayaran ke Seakun sebesar durasi yang dipilih",
+      "Seakun membuat akun di Canva dan melakukan purchase",
+      "User Host dapat menikmati fitur Premium selama durasi yang dipilih",
+      "Berkomitmen tidak mengubah subscription / informasi apapun pada akun"
+    ]
+  },
+  {
+    "name": "Apple Music",
+    "slug": "apple-music",
+    "flow": [
+      "Admin akan berikan apple id Seakun yang perlu di aktivasi oleh Host",
+      "Host melakukan aktivasi apple id Seakun dengan login ke device iphone/ipad/mac",
+      "Host melakukan setup pada iTunes dan subscribe paket Apple Music Family dengan harga Rp85.000",
+      "Silakan lakukan pembayaran ke Seakun Rp17.000 untuk biaya berlangganan",
+      "Admin akan mengirimkan invitation melalui email dan mengirimkan penggantian dana sebesar Rp84.250 jika tidak mendapat free trial (Rp85.000 - Rp750 (biaya admin transfer))"
+    ]
+  },
+  {
+    "name": "Spotify",
+    "slug": "spotify",
+    "flow": [
+      "Admin akan berikan email & password untuk login di Spotify oleh Host",
+      "Host melakukan subscribe pada akun Spotify dengan paket Plan Family 1 Bulan seharga Rp94.900",
+      "Setelah berhasil melakukan purchase, informasikan ke Admin dengan mengirimkan bukti transaksi pada Spotify",
+      "Admin akan mengirimkan link invitation dan mengirimkan penggantian dana sebesar Rp62.517 (Rp94.900 - Rp31.633 - Rp750 (biaya admin transfer))"
+    ]
+  }
+]

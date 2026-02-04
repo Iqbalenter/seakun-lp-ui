@@ -1,0 +1,1 @@
+supervisord -c /usr/app/blog-ui/_build/supervisord/supervisord.conf

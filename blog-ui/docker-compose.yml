@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  nuxt:
+    build:
+      context: .
+    ports:
+      - "4000:4000" # Map port 4000 in the container to port 4000 on the host
+    volumes:
+      - .:/app # Synchronize the local directory with the container
+      - /app/node_modules # Prevent overwriting node_modules
+    environment:
+      - NODE_ENV=development
+    command: yarn dev -o # Run Nuxt in development mode and open the browser automatically

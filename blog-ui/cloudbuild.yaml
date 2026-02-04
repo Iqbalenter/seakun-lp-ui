@@ -1,0 +1,77 @@
+steps:
+  # 1. Build Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui:${SHORT_SHA}'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui:latest'
+      # --- PERBAIKAN: Masukkan Build Args agar sama dengan bo-ui ---
+      - '--build-arg'
+      - 'NODE_ENV=${_NODE_ENV}'
+      - '--build-arg'
+      - 'PORT=${_PORT}'
+      - '--build-arg'
+      - 'NUXT_PUBLIC_API_MASTER_URL=${_NUXT_PUBLIC_API_MASTER_URL}'
+      - '--build-arg'
+      - 'NUXT_PUBLIC_API_AUTH_URL=${_NUXT_PUBLIC_API_AUTH_URL}'
+      - '--build-arg'
+      - 'NUXT_PUBLIC_WEB_BASE_URL=${_NUXT_PUBLIC_WEB_BASE_URL}'
+      # -------------------------------------------------------------
+      - '-f'
+      - 'blog-ui/_build/Dockerfile'
+      - './blog-ui'
+    id: 'build-blog-ui'
+  
+  # 2. Push Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '--all-tags'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui'
+    id: 'push-blog-ui'
+  
+  # 3. Deploy Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'prod-blog-ui'
+      - '--image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui:${SHORT_SHA}'
+      - '--region=${_REGION}'
+      - '--platform=managed'
+      - '--memory=${_MEMORY}'
+      - '--cpu=${_CPU}'
+      - '--min-instances=${_MIN_INSTANCES}'
+      - '--max-instances=${_MAX_INSTANCES}'
+      - '--port=${_PORT}'
+      - '--timeout=300'
+      - '--cpu-boost'
+      - '--cpu-throttling'
+      # PERBAIKAN: Tambahkan HOST=0.0.0.0 seperti di bo-ui
+      - '--set-env-vars=HOST=0.0.0.0,NODE_ENV=${_NODE_ENV},NUXT_PUBLIC_API_MASTER_URL=${_NUXT_PUBLIC_API_MASTER_URL},NUXT_PUBLIC_API_AUTH_URL=${_NUXT_PUBLIC_API_AUTH_URL},NUXT_PUBLIC_WEB_BASE_URL=${_NUXT_PUBLIC_WEB_BASE_URL}'
+    id: 'deploy-blog-ui'
+
+# Substitutions (Pastikan ini SAMA PERSIS dengan Key di Trigger Settings)
+substitutions:
+  _REGION: 'asia-northeast1'
+  _ARTIFACT_REGISTRY_REPO: 'ui-prod'
+  _MEMORY: '1Gi'
+  _CPU: '1'
+  _MIN_INSTANCES: '0'
+  _MAX_INSTANCES: '1'
+  _NODE_ENV: 'production'
+  _PORT: '8080'
+  _NUXT_PUBLIC_API_MASTER_URL: ''
+  _NUXT_PUBLIC_API_AUTH_URL: ''
+  _NUXT_PUBLIC_WEB_BASE_URL: ''
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_MEDIUM'
+
+images:
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui:${SHORT_SHA}'
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/blog-ui:latest'

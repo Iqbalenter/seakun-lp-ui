@@ -1,0 +1,1 @@
+supervisord -c /usr/app/gateway/_build/supervisord/supervisord.conf

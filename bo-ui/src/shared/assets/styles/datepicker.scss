@@ -1,0 +1,8 @@
+$namespace: 'xmx'; // change the 'mx' to 'xmx'. then <date-picker prefix-class="xmx" />
+
+.datepickerinput {
+  padding: 24px 15px !important;
+  font-size: 16px;
+}
+
+@import '~vue2-datepicker/scss/index.scss';
